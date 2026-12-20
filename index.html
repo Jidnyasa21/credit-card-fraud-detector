@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CardWatch | Credit Card Fraud Detector</title><link rel="stylesheet" href="/styles.css">
+<script src="/dashboard.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to dashboard</a>
+<header><div class="brand"><span class="mark" aria-hidden="true">◉</span><strong>CardWatch</strong></div><span class="pill">MODEL LAB · SYNTHETIC DATA</span></header>
+<main id="main">
+<section class="hero"><p class="kicker">CREDIT CARD FRAUD DETECTOR</p><h1>See what lands<br>in the review queue.</h1><p>Replay synthetic transactions, compare the model to a simple baseline, and see how a tighter review budget changes the trade-off.</p></section>
+<p id="load" role="status">Loading the trained model report…</p>
+<div id="dashboard" hidden>
+<section class="metrics" aria-label="Held-out model metrics">
+<div class="card"><p>MODEL AVERAGE PRECISION</p><strong id="ap">–</strong><span>Held-out days 31–40</span></div>
+<div class="card"><p>AMOUNT-ONLY BASELINE</p><strong id="baseline">–</strong><span>Same held-out records</span></div>
+<div class="card"><p>FRAUD PREVALENCE</p><strong id="prevalence">–</strong><span id="testcount"></span></div>
+</section>
+<div class="analysis">
+<section class="panel" aria-labelledby="curve-title"><p class="kicker">HELD-OUT EVALUATION</p><h2 id="curve-title">Precision vs. recall</h2>
+<svg id="chart" viewBox="0 0 580 305" role="img" aria-labelledby="chart-title chart-description">
+<title id="chart-title">Precision-recall curves on the later test set</title>
+<desc id="chart-description">Compares the logistic regression model with an amount-only ranking and fraud prevalence.</desc>
+</svg>
+<div class="legend"><span><i class="mint"></i>Logistic model</span><span><i class="purple"></i>Amount only</span><span><i class="neutral"></i>Prevalence</span></div>
+</section>
+<section class="panel" aria-labelledby="policy-title"><p class="kicker">VALIDATION-SET POLICY</p><h2 id="policy-title">Set a review budget</h2>
+<label for="policy">Maximum share flagged on validation</label><select id="policy"></select>
+<div class="policy" id="policy-result" aria-live="polite"></div>
+<p class="muted small">The policy is chosen on days 25–30, then applied to later data. The actual flagged share can change.</p>
+</section>
+</div>
+<section class="panel replay" aria-labelledby="replay-title">
+<div class="row"><div><p class="kicker">HELD-OUT SAMPLE REPLAY</p><h2 id="replay-title">Review a transaction</h2></div><div class="buttons"><button type="button" id="next">Next 10</button><button type="button" id="play">Play replay</button><button type="button" id="reset" class="quiet">Reset</button></div></div>
+<div class="toolbar"><label><input id="only" type="checkbox"> Flagged only</label><span id="replay-count" role="status"></span></div>
+<div class="table-wrap"><table><caption class="sr-only">Synthetic transactions. Select an ID for details.</caption><thead><tr><th scope="col">Transaction</th><th scope="col">Day</th><th scope="col">Amount</th><th scope="col">Risk score</th><th scope="col">Decision</th><th scope="col">Synthetic label</th></tr></thead><tbody id="events"></tbody></table></div>
+<aside id="detail" class="detail" hidden aria-live="polite"></aside>
+<p class="muted small">Scores rank transactions for human review. They are not calibrated probabilities and do not authorize or decline payments.</p>
+</section>
+<section class="notes" aria-labelledby="notes-title"><h2 id="notes-title">How it was measured</h2><p>Standardized logistic regression trained in Python. Train days fit the model and scaler; validation days pick queue thresholds; later days measure performance. The labels and behavior come from a seeded generator, not bank data.</p><ul id="splits"></ul></section>
+</div>
+</main><footer>CardWatch · No card numbers, payment integrations, or real customer data.</footer>
+</body>
+</html>
